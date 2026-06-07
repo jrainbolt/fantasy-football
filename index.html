@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fantasy Draft Day Helper</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Draft Day</p>
+        <h1>Fantasy Football Draft Helper</h1>
+      </div>
+      <div class="settings-panel" aria-label="Draft settings">
+        <label>
+          Teams
+          <input id="team-count" type="number" min="2" max="20" value="12">
+        </label>
+        <label>
+          My pick
+          <input id="my-slot" type="number" min="1" max="20" value="6">
+        </label>
+        <label>
+          Rounds
+          <input id="round-count" type="number" min="1" max="24" value="16">
+        </label>
+        <button id="save-settings" type="button">Save</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="board-section" aria-labelledby="board-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Live board</p>
+            <h2 id="board-title">Draft Board</h2>
+          </div>
+          <div class="board-actions">
+            <button id="undo-pick" type="button">Undo</button>
+            <button id="reset-draft" class="danger" type="button">Reset</button>
+          </div>
+        </div>
+        <div id="draft-board" class="draft-board" aria-live="polite"></div>
+      </section>
+
+      <section class="draft-controls" aria-label="Draft controls">
+        <div class="player-browser">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Player pool</p>
+              <h2>Available Players</h2>
+            </div>
+            <span id="available-count" class="count-pill"></span>
+          </div>
+          <div class="filters">
+            <input id="player-search" type="search" placeholder="Search players">
+            <select id="position-filter" aria-label="Position filter">
+              <option value="ALL">All positions</option>
+              <option value="QB">QB</option>
+              <option value="RB">RB</option>
+              <option value="WR">WR</option>
+              <option value="TE">TE</option>
+              <option value="K">K</option>
+              <option value="DST">DST</option>
+            </select>
+          </div>
+          <div id="available-players" class="player-list"></div>
+        </div>
+
+        <div class="side-panels">
+          <section aria-labelledby="best-title">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Queue</p>
+                <h2 id="best-title">Best Available</h2>
+              </div>
+            </div>
+            <div id="best-available" class="mini-list"></div>
+          </section>
+
+          <section aria-labelledby="team-title">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Roster</p>
+                <h2 id="team-title">My Team</h2>
+              </div>
+            </div>
+            <div id="my-team" class="mini-list"></div>
+          </section>
+
+          <section aria-labelledby="drafted-title">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">History</p>
+                <h2 id="drafted-title">Drafted Players</h2>
+              </div>
+            </div>
+            <div id="drafted-players" class="mini-list drafted-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <template id="empty-state-template">
+      <p class="empty-state">Nothing here yet.</p>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
